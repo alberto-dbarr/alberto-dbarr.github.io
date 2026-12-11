@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alberto Barragan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Alberto Barragan. Aerospace engineering student at the University of Washington. Projects, resume and photography.">
-<!-- Link preview settings for albertobarragan.com -->
+<meta name="description" content="Alberto Barragan. Aerospace engineering student at the University of Washington working on structural loads. Projects, resume and photography.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Alberto Barragan | Aerospace Engineering, UW">
 <meta property="og:description" content="Aerospace engineering student at the University of Washington and Washington NASA Space Grant Scholar. Projects, resume and photography.">
@@ -20,970 +18,575 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Geist:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap">
-
-<!--
-  ===========================================================
-  HOW TO EDIT THIS SITE
-  ===========================================================
-  Everything you'll want to change is marked with a comment
-  that starts with "EDIT:". Press Ctrl+F and search "EDIT:".
-
-  Photos:   put image files in the "photos" folder using the
-            names in the Photography section.
-  Resume:   put your PDF in the main folder as "resume.pdf".
-  Projects: copy one whole <article class="project"> ... </article>
-            block, paste it under the others, and change the text.
-            The part inside <div class="more"> is what shows up
-            when someone clicks the project.
-  ===========================================================
--->
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-/* Layout: dark drafting grid hero with a quick intro on the left and a UW A&A department card on the right; light sections below. */
 :root {
-  --paper: #f4f4f8;
+  --bg: #f6f6f8;
   --surface: #ffffff;
-  --ink: #15121f;
-  --ink-2: #4e4961;
-  --line: #d9d6e3;
-  --accent: #4b2e83;      /* UW purple */
-  --accent-2: #7a6532;    /* UW gold, darkened for light backgrounds */
-  --accent-soft: #ebe5f7;
-  --shock: #c2410c;       /* shock wave line in the diagram */
-
-  /* Headings and name: Sora, a modern geometric face. Body: Geist.
-     Small data labels: B612 Mono, designed by Airbus for cockpit displays. */
-  --font-name: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "B612 Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-
-  --maxw: 1140px;
-
-  /* Hero band stays dark in both themes, like a hangar at night */
-  --hero-bg: #130e24;
-  --hero-grid: rgba(183, 160, 242, 0.07);
-  --hero-ink: #f2eefb;
-  --hero-ink-2: #b9b0d2;
-  --hero-line: #3b3259;
-  --hero-draw: #a48ce6;
-  --hero-gold: #d6c38c;
-  --rbf: #c8102e;
+  --ink: #16131f;
+  --muted: #5a5568;
+  --rule: #dedbe6;
+  --accent: #4b2e83;
+  --gold: #86703b;
+  --hero-bg: #120d22;
+  --hero-ink: #f1eefa;
+  --hero-muted: #b3aaca;
+  --hero-rule: #2e2648;
+  --hero-accent: #b9a4ee;
+  --hero-gold: #d3bf86;
+  --font-head: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --max: 1120px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #100e17;
-    --surface: #181522;
-    --ink: #ece9f4;
-    --ink-2: #a9a3bc;
-    --line: #2d2939;
-    --accent: #b7a0f2;
-    --accent-2: #d3bf86;
-    --accent-soft: #231d33;
-    --shock: #fb923c;
-    color-scheme: dark;
+    --bg: #0f0d16; --surface: #17141f; --ink: #ece9f3; --muted: #a29cb4;
+    --rule: #2b2739; --accent: #b9a4ee; --gold: #cdb985; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #100e17;
-  --surface: #181522;
-  --ink: #ece9f4;
-  --ink-2: #a9a3bc;
-  --line: #2d2939;
-  --accent: #b7a0f2;
-  --accent-2: #d3bf86;
-  --accent-soft: #231d33;
-  --shock: #fb923c;
-  color-scheme: dark;
+  --bg: #0f0d16; --surface: #17141f; --ink: #ece9f3; --muted: #a29cb4;
+  --rule: #2b2739; --accent: #b9a4ee; --gold: #cdb985; color-scheme: dark;
 }
-
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper);
-}
-img { max-width: 100%; display: block; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--hero-bg); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-head); margin: 0; text-wrap: balance; }
 p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.container { max-width: var(--max); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 
-.wrap {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.small {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-}
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--hero-bg); color: var(--hero-ink); border-bottom: 1px solid var(--hero-rule); }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
+.wordmark { font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.site-nav { display: flex; align-items: center; gap: 28px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a { color: var(--hero-muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+.site-nav a:hover { color: var(--hero-ink); }
+.site-nav .resume-link { color: var(--hero-ink); border: 1px solid var(--hero-rule); padding: 6px 14px; }
+.site-nav .resume-link:hover { border-color: var(--hero-accent); }
 
-/* ---------- Nav ---------- */
-.nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.mark {
-  font-family: var(--font-name); font-weight: 700; letter-spacing: -0.02em;
-  font-size: 1.05rem; color: var(--ink); text-decoration: none; white-space: nowrap;
-}
-.mark b { color: var(--accent); font-weight: 700; }
-.nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-.nav-links::-webkit-scrollbar { display: none; }
-.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
-.nav-links a:hover { color: var(--accent); }
-.nav-links a.active { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.card-welcome { background: var(--hero-bg); color: var(--hero-gold); border-bottom: 1px solid var(--hero-rule); font-size: 0.95rem; }
+.card-welcome .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.card-welcome button { font: inherit; font-size: 0.85rem; color: var(--hero-muted); background: none; border: 1px solid var(--hero-rule); padding: 4px 12px; cursor: pointer; }
+.card-welcome button:hover { color: var(--hero-ink); border-color: var(--hero-accent); }
+.hero { background: var(--hero-bg); color: var(--hero-ink); padding-block: clamp(56px, 9vw, 112px) clamp(56px, 8vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: end; }
+.hero-eyebrow { color: var(--hero-gold); font-size: 0.95rem; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.75rem, 6.5vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+.hero-lede { margin-top: 24px; max-width: 34em; font-size: 1.2rem; line-height: 1.55; color: var(--hero-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.button { display: inline-flex; align-items: center; font-family: var(--font-head); font-weight: 500; font-size: 0.95rem; padding: 12px 20px; text-decoration: none; border: 1px solid transparent; }
+.button-primary { background: var(--hero-accent); color: var(--hero-bg); }
+.button-primary:hover { background: #cbbaf5; }
+.button-secondary { border-color: var(--hero-rule); color: var(--hero-ink); }
+.button-secondary:hover { border-color: var(--hero-accent); }
+.current { margin-top: 48px; border-top: 1px solid var(--hero-rule); }
+.current-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--hero-rule); font-size: 0.98rem; }
+.current-row dt { color: var(--hero-muted); }
+.current-row dd { margin: 0; }
+.portrait { margin: 0; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 70% 58%; }
+.portrait figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--hero-muted); }
 
-/* ---------- Hero ---------- */
-.hero {
-  background-color: var(--hero-bg);
-  background-image:
-    linear-gradient(var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  color: var(--hero-ink);
-  padding-block: clamp(44px, 7vw, 92px) clamp(44px, 6vw, 80px);
-  overflow: hidden;
-}
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
-.kicker {
-  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em;
-  color: var(--hero-gold); margin-bottom: 18px;
-}
-.hero h1 {
-  font-family: var(--font-name);
-  font-size: clamp(2.8rem, 6vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1; letter-spacing: -0.035em;
-}
-.hero h1 span { display: block; }
-.hero h1 .second { color: var(--hero-draw); }
-.hero .lede { margin-top: 22px; max-width: 46ch; font-size: 1.15rem; line-height: 1.55; color: var(--hero-ink-2); }
+.section { padding-block: clamp(64px, 9vw, 112px); border-top: 1px solid var(--rule); }
+.section-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(24px, 5vw, 64px); }
+.section-head h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.005em; }
+.section-head p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; max-width: 22ch; }
+.section-intro { font-family: var(--font-head); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; max-width: 30em; }
 
-.now { margin: 28px 0 0; border-top: 1px solid var(--hero-line); max-width: 520px; }
-.now div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--hero-line); }
-.now dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em; color: var(--hero-gold); padding-top: 3px; }
-.now dd { margin: 0; color: var(--hero-ink); }
+.about-body { display: grid; gap: 18px; max-width: 40em; margin-top: 28px; color: var(--muted); }
 
-.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.hero-cta a {
-  font-weight: 600; font-size: 0.9375rem; padding: 11px 18px; text-decoration: none;
-  border: 1px solid var(--hero-draw);
-}
-.hero-cta .primary { background: var(--hero-draw); color: var(--hero-bg); }
-.hero-cta .ghost { color: var(--hero-ink); }
-.hero-cta a:hover { filter: brightness(1.1); }
-.hero-social { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; }
-.hero-social a { color: var(--hero-ink-2); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
-.hero-social a:hover { color: var(--hero-ink); text-decoration: underline; }
+.work-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.work-item a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 9rem 9.5rem; gap: 20px; align-items: baseline; padding-block: 22px; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.work-item a:hover .work-title { color: var(--accent); }
+.work-year, .work-status { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.work-title { font-family: var(--font-head); font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 600; letter-spacing: -0.015em; transition: color 0.15s ease; }
+.work-summary { display: block; margin-top: 4px; color: var(--muted); font-size: 0.98rem; }
+.work-focus { font-size: 0.95rem; }
+.work-status { text-align: right; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-head); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1; padding: 6px 11px 6px 9px; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; color: var(--muted); }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status-progress { color: var(--gold); }
+.status-active { color: var(--accent); }
+.status-active::before { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+.status-design { color: var(--muted); border-style: dashed; }
+.status-done { color: var(--muted); }
+.status-done::before { background: transparent; border: 1.5px solid currentColor; width: 4px; height: 4px; }
+.case-note { font-size: 0.9rem; color: var(--muted); }
+.tags { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { font-size: 0.82rem; color: var(--muted); border: 1px solid var(--rule); padding: 3px 10px; }
+.case-hero { margin: 32px 0 0; }
+.case-hero img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: #e8e8ec; }
+.case-hero figcaption, .figure-grid figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.figure-grid figure { margin: 0; min-width: 0; }
+.figure-grid .span2 { grid-column: 1 / -1; }
+.figure-grid img { width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+.figure-grid a:hover img { border-color: var(--accent); }
+@media (max-width: 560px) { .figure-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* Remove Before Flight tag */
-.rbf {
-  position: absolute; top: -6px; right: 4%;
-  display: flex; align-items: center; gap: 8px;
-  background: var(--rbf); color: #fff;
-  font-family: var(--font-display); font-weight: 800; font-size: 0.6875rem; letter-spacing: 0.02em;
-  padding: 7px 12px 7px 10px; transform: rotate(4deg); transform-origin: top left;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-}
-.rbf::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--hero-bg); box-shadow: inset 0 0 0 2px #fff; flex: none; }
+.entries { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding-block: 22px; border-bottom: 1px solid var(--rule); }
+.entry h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+.entry-org { color: var(--accent); grid-column: 1; }
+.entry-date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; grid-column: 2; grid-row: 1; text-align: right; }
+.entry ul { grid-column: 1 / -1; margin: 8px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
+.quote { grid-column: 1 / -1; margin: 20px 0 4px; padding: 4px 0 4px 20px; border-left: 2px solid var(--gold); }
+.quote blockquote { margin: 0; }
+.quote p { font-family: var(--font-head); font-size: 1.1rem; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); max-width: 34em; }
+.quote p::before { content: "\201C"; }
+.quote p::after { content: "\201D"; }
+.quote figcaption { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+.subhead { font-size: 1rem; font-weight: 600; margin: 48px 0 0; }
+.skills { margin: 16px 0 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.skills div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0; }
+.resume-actions { margin-top: 28px; display: flex; gap: 20px; flex-wrap: wrap; }
+.text-link { color: var(--accent); font-family: var(--font-head); font-weight: 500; text-underline-offset: 4px; }
 
-/* Title block, like the corner of an engineering drawing */
-.titleblock {
-  margin-top: 14px;
-  display: grid; grid-template-columns: 1.15fr 1.6fr 0.9fr;
-  border: 1.5px solid var(--hero-ink-2);
-}
-.titleblock > div { padding: 9px 12px 11px; border-right: 1px solid var(--hero-line); min-width: 0; }
-.titleblock > div:last-child { border-right: 0; }
-.titleblock .small { display: block; font-size: 0.625rem; margin-bottom: 2px; color: var(--hero-gold); }
-.titleblock .val { font-weight: 500; font-size: 0.875rem; line-height: 1.35; color: var(--hero-ink); }
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 5; }
+.gallery .wide { grid-column: span 4; }
+.gallery .wide img { aspect-ratio: 8 / 5; }
+.gallery .tall { grid-column: span 2; }
+.gallery figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.photo-note { margin-top: 24px; font-size: 0.9rem; color: var(--muted); }
 
-/* ---------- Sections ---------- */
-section { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
-.sec-title { font-size: clamp(1.9rem, 4.2vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: clamp(24px, 4vw, 40px); }
-/* a small drafting ruler under each section title */
-.sec-title::after {
-  content: ""; display: block; width: 132px; height: 9px; margin-top: 14px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) left bottom / 100% 1.5px no-repeat,
-    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
-    repeating-linear-gradient(90deg, var(--accent) 0 1.5px, transparent 1.5px 60px) left bottom / 100% 9px no-repeat;
-  opacity: 0.7;
-}
-
-/* About */
-.about-grid:not(:has(.me)) { grid-template-columns: minmax(0, 1fr); }
-.about-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-.about-main { display: grid; gap: 32px; min-width: 0; }
-.me {
-  position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden;
-  background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 60%, transparent) 14px 15px), var(--surface);
-  border: 1px solid var(--line);
-  display: grid; place-items: center;
-}
-.me img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
-.me figcaption { font-size: 0.85rem; color: var(--ink-2); text-align: center; padding: 16px; }
-.about-text { display: grid; gap: 18px; max-width: 64ch; font-size: 1.0625rem; }
-.facts { margin: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-.facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); }
-.facts dt { color: var(--ink-2); font-size: 0.9rem; }
-.facts dd { margin: 0; font-weight: 500; }
-
-/* Projects: rows you click to open */
-.project-list { border-top: 1.5px solid var(--ink); }
-.project { border-bottom: 1px solid var(--line); }
-.project { position: relative; }
-.project-row {
-  display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto auto; gap: 8px 24px; align-items: center;
-  padding-block: 22px;
-}
-.project-open { all: unset; cursor: pointer; color: inherit; font: inherit; }
-/* the whole row is clickable */
-.project-open::after { content: ""; position: absolute; inset: 0; }
-.project-open:focus-visible { outline: none; }
-.project:has(.project-open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
-.project h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; transition: color .15s ease; }
-.project:hover h3 { color: var(--accent); }
-.thumb { width: 112px; height: 76px; object-fit: cover; border: 1px solid var(--line); }
-.project .summary { color: var(--ink-2); margin-top: 6px; max-width: 64ch; }
-.project .arrow { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); white-space: nowrap; }
-.status {
-  display: inline-block; justify-self: start; align-self: start;
-  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.02em;
-  padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; margin-top: 6px;
-}
-.status.progress { color: var(--accent-2); }
-.status.active { color: var(--accent); }
-.status.done { color: var(--ink-2); }
-.more { display: none; }
-.proj-img { width: 100%; max-height: 320px; object-fit: cover; border: 1px solid var(--line); }
-
-/* Project detail window */
-dialog {
-  width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
-  padding: 0; border: 1.5px solid var(--ink); border-radius: 0;
-  background: var(--surface); color: var(--ink);
-}
-dialog::backdrop { background: rgba(10, 8, 18, 0.55); }
-.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 22px 24px 0; }
-.dlg-head h3 { font-size: 1.6rem; font-weight: 800; line-height: 1.15; }
-.dlg-close {
-  background: none; border: 1px solid var(--line); color: var(--ink); cursor: pointer;
-  font-family: var(--font-mono); font-size: 0.75rem; padding: 6px 10px; flex: none;
-}
-.dlg-actions { display: flex; gap: 8px; flex: none; }
-.dlg-close:hover { border-color: var(--accent); color: var(--accent); }
-.dlg-body { padding: 16px 24px 26px; display: grid; gap: 16px; }
-.dlg-body h4 { margin: 4px 0 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
-.dlg-body p, .dlg-body li { color: var(--ink-2); }
-.dlg-body ul, .dlg-body ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.dlg-body ol li { color: var(--ink-2); }
-.specs { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--line); }
-.specs div { padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
-.specs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 520px) { .specs.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.specs dt { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.02em; color: var(--ink-2); }
-.specs dd { margin: 2px 0 0; font-weight: 500; color: var(--ink); }
-
-/* Photography */
-.photo-intro { max-width: 62ch; color: var(--ink-2); font-size: 1.0625rem; margin-bottom: 28px; }
-.gallery:not(:has(figure)) { display: none; }
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.shot {
-  position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden;
-  background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 60%, transparent) 14px 15px), var(--surface);
-  border: 1px solid var(--line);
-}
-.shot.wide { grid-column: span 2; aspect-ratio: auto; }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shot figcaption {
-  position: absolute; left: 10px; bottom: 10px;
-  font-size: 0.8rem; font-weight: 500; background: var(--paper); color: var(--ink); padding: 3px 9px;
-}
-.photo-links { margin-top: 22px; }
-.photo-rights { margin-top: 8px; font-size: 0.875rem; color: var(--ink-2); }
-
-/* Resume */
-.resume-grid { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(28px, 5vw, 64px); }
-.timeline { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
-.timeline > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
-.timeline .when { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 3px; }
-.timeline h3 { font-size: 1.125rem; font-weight: 700; }
-.timeline .org { color: var(--accent); font-weight: 500; margin-top: 2px; }
-.timeline ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--ink-2); display: grid; gap: 4px; }
-.resume-side { display: grid; gap: 14px; align-content: start; }
-.btn {
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 600; font-size: 0.9375rem; padding: 12px 18px; text-decoration: none;
-  background: var(--accent); color: var(--paper); border: 1px solid var(--accent);
-}
-.btn.ghost { background: transparent; color: var(--accent); }
-.btn:hover { filter: brightness(1.08); }
-.skills-label { margin-top: 10px; font-weight: 600; font-size: 0.9rem; }
-.skills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.skills li { font-size: 0.8125rem; padding: 3px 9px; border: 1px solid var(--line); }
-
-/* Contact + footer: dark band that matches the intro */
-#contact, footer {
-  background-color: var(--hero-bg);
-  background-image:
-    linear-gradient(var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  color: var(--hero-ink);
-}
-#contact { border-top: 0; }
-#contact .sec-title { color: var(--hero-ink); }
-#contact .sec-title::after { background:
-    linear-gradient(var(--hero-draw), var(--hero-draw)) left bottom / 100% 1.5px no-repeat,
-    repeating-linear-gradient(90deg, var(--hero-draw) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
-    repeating-linear-gradient(90deg, var(--hero-draw) 0 1.5px, transparent 1.5px 60px) left bottom / 100% 9px no-repeat; }
-#contact .contact-rows { border-top-color: var(--hero-ink-2); }
-#contact .contact-row { border-bottom-color: var(--hero-line); }
-#contact .contact-row .k { color: var(--hero-ink-2); }
-#contact .contact-row .v { color: var(--hero-ink); }
-#contact a.v { color: var(--hero-draw); }
-#contact .copy { border-color: var(--hero-line); color: var(--hero-ink-2); }
-#contact .copy:hover { border-color: var(--hero-draw); color: var(--hero-ink); }
-footer .social a { color: var(--hero-ink-2); }
-footer .social a:hover { color: var(--hero-ink); }
-
-/* Contact form */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-.cform { display: grid; gap: 14px; }
-.cform-intro { color: var(--hero-ink-2); }
+.contact { background: var(--hero-bg); color: var(--hero-ink); border-top: 0; }
+.contact .section-head p, .contact .contact-copy { color: var(--hero-muted); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); }
+.contact-links { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hero-rule); }
+.contact-links li { border-bottom: 1px solid var(--hero-rule); }
+.contact-links a { display: flex; justify-content: space-between; padding-block: 14px; text-decoration: none; }
+.contact-links a:hover { color: var(--hero-accent); }
+.contact-links span { color: var(--hero-muted); }
+.form { display: grid; gap: 16px; }
 .field { display: grid; gap: 6px; }
-.field label { font-size: 0.875rem; color: var(--hero-ink-2); }
-.field input, .field textarea, .field select {
-  font: inherit; color: var(--hero-ink); background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--hero-line); padding: 11px 12px; border-radius: 0; width: 100%;
-}
-.field select option { color: #15121f; }
-.field textarea { resize: vertical; min-height: 120px; }
-.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--hero-draw); outline-offset: 0; border-color: var(--hero-draw); }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.send {
-  justify-self: start; font: inherit; font-weight: 600; cursor: pointer;
-  padding: 12px 20px; border: 1px solid var(--hero-draw); background: var(--hero-draw); color: var(--hero-bg);
-}
-.send:hover { filter: brightness(1.1); }
-.send:disabled { opacity: 0.6; cursor: wait; }
-.cform-status { min-height: 1.5em; font-size: 0.95rem; color: var(--hero-ink); }
-.cform-status.err { color: #ffb4a8; }
+.field label { font-size: 0.9rem; color: var(--hero-muted); }
+.contact { color-scheme: dark; }
+.field input, .field textarea, .field select { font: inherit; color: var(--hero-ink); background-color: var(--hero-bg); border: 1px solid var(--hero-rule); border-radius: 0; padding: 12px 14px; width: 100%; }
+.field select { appearance: none; padding-right: 40px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--hero-muted) 50%), linear-gradient(135deg, var(--hero-muted) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.field select option { background-color: #1c1630; color: #f1eefa; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--hero-accent); }
+.form .button { justify-self: start; cursor: pointer; }
+.form-status { min-height: 1.5em; font-size: 0.95rem; color: var(--hero-muted); }
 
-/* Contact */
-.contact-rows { border-top: 1.5px solid var(--ink); }
-.contact-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
-.contact-row .k { color: var(--ink-2); }
-.contact-row .v { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
-.copy { font-family: var(--font-mono); font-size: 0.75rem; background: none; border: 1px solid var(--line); color: var(--ink-2); padding: 6px 10px; cursor: pointer; }
-.copy:hover { border-color: var(--accent); color: var(--accent); }
+.site-footer { background: var(--hero-bg); color: var(--hero-muted); border-top: 1px solid var(--hero-rule); font-size: 0.9rem; }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 28px 40px; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { color: var(--hero-ink); }
+.site-footer nav { display: flex; gap: 20px; }
 
-.social { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.social a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
-.social a:hover { color: var(--accent); }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 24px 36px; border-top: 1px solid var(--hero-line); color: var(--hero-ink-2); font-size: 0.875rem; }
+.project-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--rule); border-radius: 0; background: var(--bg); color: var(--ink); overflow-y: auto; box-shadow: 0 24px 60px rgba(10, 8, 20, 0.35); }
+.project-dialog::backdrop { background: rgba(10, 8, 20, 0.6); }
+.project-dialog[open] { animation: dialog-in 0.18s ease-out; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.dialog-close { position: sticky; top: 0; float: right; margin: 16px 16px 0 0; z-index: 1; font: inherit; font-family: var(--font-head); font-size: 0.9rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 6px 14px; cursor: pointer; }
+.dialog-close:hover { border-color: var(--accent); color: var(--accent); }
+.case { padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 56px) clamp(32px, 5vw, 48px); }
+.breadcrumb { font-size: 0.95rem; color: var(--muted); }
+.breadcrumb a { color: var(--accent); text-underline-offset: 3px; }
+.case h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; max-width: 18em; }
+.case-lede { margin-top: 20px; font-size: 1.2rem; color: var(--muted); max-width: 38em; }
+.meta { margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.meta div { padding: 14px 16px 16px 0; }
+.meta dt { font-size: 0.85rem; color: var(--muted); }
+.meta dd { margin: 4px 0 0; font-weight: 500; }
+.case-body { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 9fr); gap: clamp(24px, 5vw, 64px); }
+.case-body + .case-body { margin-top: 32px; }
+.case-body h2 { font-size: 1.05rem; font-weight: 600; }
+.case-text { display: grid; gap: 16px; max-width: 40em; }
+.case-text ul, .case-text ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.spec-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.spec-table th, .spec-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.spec-table th { font-weight: 400; color: var(--muted); width: 40%; }
+.case-nav { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-/* ---------- Phone width ---------- */
-@media (max-width: 800px) {
-  .hero-grid, .about-grid, .resume-grid { grid-template-columns: minmax(0, 1fr); }
-  .titleblock { grid-template-columns: minmax(0, 1fr); }
-  .titleblock > div { border-right: 0; border-bottom: 1px solid var(--hero-line); }
-  .facts { grid-template-columns: minmax(0, 1fr); }
-  .me { max-width: 320px; }
-  .titleblock > div:last-child { border-bottom: 0; }
-  .project-row { grid-template-columns: minmax(0, 1fr) auto; }
-  .project-row .status { grid-column: 1 / -1; }
-  .project-row .arrow { display: none; }
-  .thumb { width: 84px; height: 60px; }
+.case[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .project-dialog[open] { animation: none; } }
+
+@media (max-width: 860px) {
+  .hero-grid, .section-grid, .contact-grid, .case-body { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 360px; }
+  .work-item a { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .work-focus { display: none; }
+  .work-status { grid-column: 2; text-align: left; margin-top: -10px; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shot.wide { aspect-ratio: 3 / 2; }
-  .gallery { grid-auto-flow: dense; }
-  .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-row { grid-template-columns: minmax(0, 1fr) auto; }
-  .contact-row .k { grid-column: 1 / -1; }
-  .nav-links { gap: 18px; }
+  .gallery .wide { grid-column: span 2; }
+  .gallery .wide img { aspect-ratio: 3 / 2; }
+  .gallery .tall img { aspect-ratio: 4 / 5; }
+  .gallery .tall { grid-column: span 1; }
+  .site-nav { gap: 18px; }
+  .site-nav .nav-optional { display: none; }
 }
-@media (max-width: 480px) { .nav .mark { display: none; } }
+@media (max-width: 480px) {
+  .current-row, .skills div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .entry-date { grid-column: 1; grid-row: auto; text-align: left; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-.dept { margin: 0; position: relative; min-width: 0; }
-.dept-card {
-  position: relative;
-  border: 1.5px solid var(--hero-ink-2);
-  padding: clamp(22px, 3vw, 32px) clamp(22px, 3.5vw, 36px) clamp(24px, 3.2vw, 32px);
-  display: flex; flex-direction: column; gap: 10px;
-}
-.dept-mono {
-  align-self: flex-end;
-  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
-  font-size: clamp(3.5rem, 6vw, 5rem); line-height: 0.9;
-  color: var(--hero-draw); opacity: 0.28; margin-bottom: 14px;
-}
-.dept-school { font-family: var(--font-mono); font-size: 0.8rem; color: var(--hero-gold); }
-.dept-name { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; font-size: clamp(1.5rem, 2.8vw, 2.15rem); color: var(--hero-ink); max-width: 20ch; }
-.dept-sub { color: var(--hero-ink-2); font-size: 0.95rem; }
-.dept .rbf { z-index: 2; right: auto; left: 22px; top: -12px; }
-
 </style>
 </head>
 <body>
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="mark" href="#top">Alberto <b>B.</b></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#photography">Photography</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="#top">Alberto Barragan</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a class="nav-optional" href="#photography">Photography</a>
+      <a href="#contact">Contact</a>
+      <a class="resume-link" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
   </div>
-</nav>
+</header>
+
+<div class="card-welcome" id="card-welcome" hidden>
+  <div class="container">
+    <p>Thanks for tapping my card. Here's what I've been working on.</p>
+    <button type="button" id="card-welcome-close" aria-label="Dismiss">Dismiss</button>
+  </div>
+</div>
 
 <main id="top">
-
-  <!-- ======================= HERO ======================= -->
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <h1><span>Alberto</span><span class="second">Barragan</span></h1>
-          <!-- EDIT: your quick intro -->
-          <p class="lede">I'm an aerospace engineering student at UW working toward a career in hypersonics and high speed flight. Here's what I'm working on right now.</p>
-
-          <!-- EDIT: what you're doing right now. Copy a <div> line to add one. -->
-          <dl class="now">
-            <div><dt>Boeing</dt><dd>Flight Sciences intern on the Static Loads team</dd></div>
-            <div><dt>NASA</dt><dd>Washington NASA Space Grant Scholar</dd></div>
-            <div><dt>SARP</dt><dd>Rocketry, Structures team, designing the nose cone</dd></div>
-            <div><dt>Building</dt><dd>A flying wing UAV and an NFC powered business card</dd></div>
-          </dl>
-
-          <div class="hero-cta">
-            <a class="primary" href="#projects">See my projects</a>
-            <a class="ghost" href="#resume">Resume</a>
-          </div>
-          <!-- EDIT: social links -->
-          <p class="hero-social">
-            <a href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://instagram.com/a_barr67" target="_blank" rel="noopener">Instagram ↗</a>
-            <a href="https://github.com/alberto-dbarr" target="_blank" rel="noopener">GitHub ↗</a>
-          </p>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-eyebrow">Aeronautical &amp; Astronautical Engineering, University of Washington</p>
+        <h1>Alberto Barragan</h1>
+        <p class="hero-lede">Aerospace engineering student working on structural loads. I spent summer 2026 on Boeing's Static Loads team, and now I run bolted joint and flight bending analysis for UW's rocketry team. Washington NASA Space Grant Scholar.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">View projects</a>
+          <a class="button button-secondary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </div>
-
-        <!-- EDIT: department card next to your name -->
-        <figure class="dept" aria-label="UW Aeronautics and Astronautics">
-          <span class="rbf">Remove before flight</span>
-          <div class="dept-card">
-            <span class="dept-mono" aria-hidden="true">A&amp;A</span>
-            <p class="dept-school">University of Washington</p>
-            <p class="dept-name">William E. Boeing Department of Aeronautics &amp; Astronautics</p>
-            <p class="dept-sub">College of Engineering · Seattle, WA</p>
-          </div>
-          <div class="titleblock" aria-label="Quick facts">
-            <div><span class="small">Open to</span><span class="val">Research and project opportunities</span></div>
-            <div><span class="small">Focus</span><span class="val">Hypersonics, high speed aircraft and spacecraft systems</span></div>
-            <div><span class="small">Based in</span><span class="val">Seattle, WA</span></div>
-          </div>
-        </figure>
+        <dl class="current">
+          <div class="current-row"><dt>Currently</dt><dd>Washington NASA Space Grant Scholar</dd></div>
+          <div class="current-row"><dt>Rocketry</dt><dd>SARP Structures, airbrake bulkhead</dd></div>
+          <div class="current-row"><dt>Building</dt><dd>Argus drone, NFC card, Desk Jarvis</dd></div>
+          <div class="current-row"><dt>Open to</dt><dd>Research and project opportunities</dd></div>
+        </dl>
       </div>
+      <figure class="portrait">
+        <img src="photos/me.jpg" alt="Alberto sitting on a rocky summit above a mountain range" width="1333" height="2000">
+      </figure>
     </div>
-  </header>
+  </section>
 
-  <!-- ======================= ABOUT ======================= -->
-  <section id="about">
-    <div class="wrap">
-      <h2 class="sec-title">About</h2>
-      <div class="about-grid">
-        <!-- EDIT: add a photo of yourself to the photos folder named me.jpg -->
-        <figure class="me"><img src="photos/me.jpg" alt="Alberto sitting on a rocky mountain summit, looking out over the mountains" loading="lazy" onerror="this.parentElement.remove()"></figure>
-        <div class="about-main">
-        <!-- EDIT: your about me paragraphs. Add or remove <p> lines. -->
-        <div class="about-text">
-          <p>I'm a second year at the University of Washington with junior standing, studying Aeronautical &amp; Astronautical Engineering in the Honors Program. I started at UW with my associate degree already done.</p>
-          <p>This past summer I interned at Boeing in Everett on the Static Loads team in Flight Sciences. I'm also a Washington NASA Space Grant Scholar, which connects me with NASA researchers, events and internship pathways. On campus I'm on the Structures team in SARP, UW's rocketry club, where I'm designing a lighter nose cone in SolidWorks, and a friend and I started a flying wing drone project that we're now growing into a registered student club at UW.</p>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container section-grid">
+      <div class="section-head"><h2 id="about-title">About</h2></div>
+      <div>
+        <p class="section-intro">I'm a second year at UW with junior standing, studying Aeronautical &amp; Astronautical Engineering in the Honors Program.</p>
+        <div class="about-body">
+          <p>This past summer I interned at Boeing in Everett on the Static Loads team in Flight Sciences. I'm also a Washington NASA Space Grant Scholar, which connects me with NASA researchers, events and internship pathways.</p>
+          <p>On campus I'm on the Structures team in SARP, UW's rocketry club, running bolted joint and bending load analysis and designing an airbrake bulkhead in SolidWorks. On my own time, I'm building Argus, an autonomous search drone with a frame I designed and 3D printed myself.</p>
           <p>Long term, I want to work as an aerospace systems engineer on hypersonic vehicles and the next generation of spacecraft.</p>
         </div>
-        <!-- EDIT: quick facts list -->
-        <dl class="facts">
-          <div><dt>School</dt><dd>University of Washington, Honors</dd></div>
-          <div><dt>Standing</dt><dd>Second year, junior standing</dd></div>
-          <div><dt>Major</dt><dd>Aeronautical &amp; Astronautical Engineering</dd></div>
-          <div><dt>Experience</dt><dd>Boeing, Flight Sciences (Static Loads)</dd></div>
-          <div><dt>Clubs</dt><dd>SARP Structures, SHPE</dd></div>
-          <div><dt>Scholar</dt><dd>Washington NASA Space Grant</dd></div>
-        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="container section-grid">
+      <div class="section-head"><h2 id="work-title">Selected projects</h2><p>Each project opens a full write up.</p></div>
+      <ol class="work-list">
+        <li class="work-item"><a href="#argus"><span class="work-year">2026</span><span><span class="work-title">Argus: Autonomous Search Drone</span><span class="work-summary">A self designed, 3D printed drone that flies a search pattern and uses onboard AI to geotag targets for an operator.</span></span><span class="work-focus">UAV design, autonomy</span><span class="work-status"><span class="status status-progress">In progress</span></span></a></li>
+        <li class="work-item"><a href="#sarp"><span class="work-year">2026</span><span><span class="work-title">SARP Rocket Structures</span><span class="work-summary">Bolted joint margins, flight bending loads and an airbrake bulkhead for UW's rocketry team.</span></span><span class="work-focus">Structures, loads</span><span class="work-status"><span class="status status-active">Active</span></span></a></li>
+        <li class="work-item"><a href="#nfc-card"><span class="work-year">2026</span><span><span class="work-title">NFC Powered LED Business Card</span><span class="work-summary">A battery free PCB that harvests power from a phone's NFC field to drive 21 LEDs.</span></span><span class="work-focus">PCB design, RF</span><span class="work-status"><span class="status status-progress">In progress</span></span></a></li>
+        <li class="work-item"><a href="#desk-jarvis"><span class="work-year">2026</span><span><span class="work-title">Desk Jarvis</span><span class="work-summary">A voice controlled Raspberry Pi assistant with a two layer safety boundary and a live aircraft radar.</span></span><span class="work-focus">Embedded, systems</span><span class="work-status"><span class="status status-design">Design phase</span></span></a></li>
+        <li class="work-item"><a href="#flight-endurance"><span class="work-year">2025</span><span><span class="work-title">Flight Endurance Aircraft</span><span class="work-summary">Rubber band powered aircraft built for maximum time aloft. 4th at State, 2024 and 2025.</span></span><span class="work-focus">Aerodynamics</span><span class="work-status"><span class="status status-done">Completed</span></span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container section-grid">
+      <div class="section-head"><h2 id="experience-title">Experience</h2></div>
+      <div>
+        <div class="entries">
+          <article class="entry"><h3>NASA Space Grant Scholar</h3><p class="entry-org">Washington NASA Space Grant Consortium</p><p class="entry-date">2026 to present</p>
+            <ul><li>Mentored on aerospace research, technical career development and pathways into NASA and industry</li><li>Member of a select cohort of UW STEM students with access to NASA affiliated events, researchers and internships</li></ul></article>
+          <article class="entry"><h3>Flight Sciences, Loads and Dynamics Intern</h3><p class="entry-org">The Boeing Company, Static Loads</p><p class="entry-date">Summer 2026</p>
+            <ul><li>Performed loads and structural analysis supporting a commercial airplane program</li><li>Developed and ran an analysis database supporting engineering decisions</li><li>Worked with aerodynamics and structures experts to improve an analysis process and an internal engineering tool</li></ul>
+            <figure class="quote">
+              <blockquote><p>He has shown genuine enthusiasm and a strong willingness to learn through hands on contributions … His proactive approach and curiosity have helped move the project forward.</p></blockquote>
+              <figcaption>Internship Manager, Loads and Dynamics, The Boeing Company</figcaption>
+            </figure></article>
+          <article class="entry"><h3>Resident Advisor</h3><p class="entry-org">UW Housing &amp; Food Services, Terry Hall</p><p class="entry-date">2026 to 2027</p></article>
+          <article class="entry"><h3>Owner and Photographer</h3><p class="entry-org">Alberto D. Barragan Photography</p><p class="entry-date">Ongoing</p></article>
+          <article class="entry"><h3>Basic Skills Instructor</h3><p class="entry-org">OIC Summer Program</p><p class="entry-date">Summer 2025</p>
+            <ul><li>Designed and led hands on STEM engineering lessons for 30+ students, mentoring them through build and test projects</li></ul></article>
+          <article class="entry"><h3>Youth Leadership Board Member</h3><p class="entry-org">Yakima Valley Community Foundation</p><p class="entry-date">2023 to 2025</p>
+            <ul><li>Evaluated grant proposals and helped allocate funding to local youth programs while mentoring younger members</li></ul></article>
+          <article class="entry"><h3>Engineering Department Intern</h3><p class="entry-org">Yakima County City Hall</p><p class="entry-date">Summer 2023</p>
+            <ul><li>Analyzed traffic flow using field data and site measurements, and prepared reports that guided county decisions on stop sign, street lighting and bike lane placement</li></ul></article>
         </div>
+        <h3 class="subhead">Education</h3>
+        <div class="entries" style="margin-top:16px">
+          <article class="entry"><h3>B.S. Aeronautical &amp; Astronautical Engineering</h3><p class="entry-org">University of Washington, Honors Program</p><p class="entry-date">Expected 2029</p></article>
+          <article class="entry"><h3>Associate in Science</h3><p class="entry-org">Yakima Valley College, Honors and Dean's List</p><p class="entry-date">2025</p></article>
+        </div>
+        <h3 class="subhead">Skills</h3>
+        <dl class="skills">
+          <div><dt>Software</dt><dd>MATLAB, Python, SolidWorks, Inventor, CadQuery, KiCad, OpenRocket, ArduPilot, Excel</dd></div>
+          <div><dt>Engineering</dt><dd>Structural and aeroelastic analysis, bolted joint analysis, flight loads, trade studies, requirements analysis</dd></div>
+          <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+        </dl>
+        <div class="resume-actions"><a class="text-link" href="resume.pdf" target="_blank" rel="noopener">Full resume (PDF)</a><a class="text-link" href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
     </div>
   </section>
 
-  <!-- ======================= PROJECTS ======================= -->
-  <!--
-    EDIT: To add a project, copy everything from <article class="project"> to </article>
-    and paste it under the last one. Status options (pick one):
-      <span class="status progress">In progress</span>
-      <span class="status active">Active</span>
-      <span class="status done">Completed</span>
-    Whatever is inside <div class="more"> shows in the popup when the project is clicked.
-  -->
-  <section id="projects">
-    <div class="wrap">
-      <h2 class="sec-title">Projects</h2>
-      <div class="project-list">
-
-        <article class="project" id="nfc-card">
-          <div class="project-row">
-            <span class="status progress">In progress</span>
-            <div class="ptext">
-              <h3><button class="project-open" type="button">NFC Powered LED Business Card</button></h3>
-              <p class="summary">A battery free circuit board business card that lights up 21 LEDs when you tap it on a phone.</p>
-            </div>
-            <img class="thumb" src="photos/project-nfc-card.jpg" alt="" loading="lazy" onerror="this.remove()">
-            <span class="arrow" aria-hidden="true">Details →</span>
-          </div>
-          <div class="more">
-            <!-- EDIT: add a photo named project-nfc-card.jpg to the photos folder and describe it in alt="..." -->
-            <img class="proj-img" src="photos/project-nfc-card.jpg" alt="The NFC business card circuit board" loading="lazy" onerror="this.remove()">
-            <p>My business card has no battery, but when you tap it on a phone, 21 LEDs light up in an animation and the phone pulls up my website. I built it from an open source hardware design, customized the layout in KiCad, had the boards made, and programmed them myself.</p>
-            <dl class="specs three">
-              <div><dt>Microcontroller</dt><dd>ATtiny816</dd></div>
-              <div><dt>NFC chip</dt><dd>NXP NTAG I2C Plus</dd></div>
-              <div><dt>LEDs</dt><dd>21, Charlieplexed</dd></div>
-              <div><dt>Antenna</dt><dd>PCB coil, ~2.75 µH</dd></div>
-              <div><dt>Frequency</dt><dd>13.56 MHz</dd></div>
-              <div><dt>Battery</dt><dd>None</dd></div>
-            </dl>
-            <h4>Power from the phone</h4>
-            <p>When NFC is on, a phone puts out a magnetic field oscillating at 13.56 MHz. The copper spiral around the edge of the card is an antenna, and by Faraday's law that changing field induces a voltage in it. The coil is about 2.75 µH, and together with the roughly 50 pF inside the NFC chip it forms an LC circuit that resonates right at 13.56 MHz, since f = 1/(2π√(LC)). A small 1.5 pF capacitor lets the tuning be adjusted.</p>
-            <h4>The NFC chip</h4>
-            <p>The card uses an NXP NTAG I2C Plus. Most NFC tags only use the harvested energy to run themselves, but this chip rectifies it to DC and outputs the extra power to run other parts. That's what powers everything on the card.</p>
-            <h4>Sending the link</h4>
-            <p>The card doesn't actually transmit anything. The chip changes how much energy it absorbs from the field, and the phone reads those small dips as data. That's how it gets my link.</p>
-            <h4>The light show</h4>
-            <p>An ATtiny816 microcontroller runs at 1 MHz to save power and drives the LEDs with Charlieplexing. Since LEDs only conduct one way, x pins can control x(x − 1) LEDs, so 6 pins can handle up to 30. Only one LED is on at a time, but the code switches between them fast enough that it looks like one smooth animation.</p>
-            <h4>Power management</h4>
-            <p>The chip's datasheet limits the capacitance on its output to 220 nF, but the LEDs need a 10 µF capacitor to smooth out their current. The circuit charges that capacitor slowly through a resistor at startup, then after about 120 ms the microcontroller turns on a MOSFET that bypasses the resistor so the capacitor can do its job.</p>
-            <h4>Board layout</h4>
-            <p>There's no ground plane, because solid copper would block the magnetic field from reaching the antenna. The LED traces also leave a gap instead of forming a full loop, so they don't pick up the field and create eddy currents that would fight the antenna.</p>
-            <h4>What I learned</h4>
-            <ul>
-              <li>How resonance works in a real circuit: the antenna only picks up useful energy at its tuned frequency, so the coil's shape and size are part of the electrical design</li>
-              <li>How NFC uses one magnetic field to carry both power and data, through energy harvesting and load modulation</li>
-              <li>How Charlieplexing trades lighting LEDs at the same time for using fewer pins, and why fast switching makes it look smooth</li>
-              <li>Why datasheet limits matter, like the 220 nF output limit, and how a MOSFET and resistor can work around one safely</li>
-              <li>How RF changes the layout rules: no ground plane near the antenna and no closed trace loops</li>
-              <li>How to prepare a board for professional assembly, including the BOM, placement files, part numbers and checking that every part matches its footprint</li>
-            </ul>
-            <h4>Built with</h4>
-            <p>KiCad, Arduino (megaTinyCore), NXP TagWriter</p>
-          </div>
-        </article>
-
-        <article class="project" id="sarp">
-          <div class="project-row">
-            <span class="status active">Active</span>
-            <div class="ptext">
-              <h3><button class="project-open" type="button">SARP Rocketry, Nose Cone Design</button></h3>
-              <p class="summary">On the Structures team for UW's Society for Advanced Rocket Propulsion, designing a lighter nose cone in SolidWorks.</p>
-            </div>
-            <img class="thumb" src="photos/project-sarp.jpg" alt="" loading="lazy" onerror="this.remove()">
-            <span class="arrow" aria-hidden="true">Details →</span>
-          </div>
-          <div class="more">
-            <!-- EDIT: add a photo named project-sarp.jpg (a SolidWorks screenshot works great) and describe it in alt="..." -->
-            <img class="proj-img" src="photos/project-sarp.jpg" alt="SolidWorks model of the SARP rocket nose cone" loading="lazy" onerror="this.remove()">
-            <p>SARP, the Society for Advanced Rocket Propulsion, is UW's student rocketry team. I joined in fall 2026 and work on the Structures team, where I'm designing the rocket's nose cone in SolidWorks. My main goal is making it lighter while keeping the strength it needs to survive the flight.</p>
-            <dl class="specs three">
-              <div><dt>Club</dt><dd>SARP, UW</dd></div>
-              <div><dt>Team</dt><dd>Structures</dd></div>
-              <div><dt>Part</dt><dd>Nose cone</dd></div>
-              <div><dt>Software</dt><dd>SolidWorks</dd></div>
-              <div><dt>Goal</dt><dd>Reduce mass</dd></div>
-              <div><dt>Joined</dt><dd>Fall 2026</dd></div>
-            </dl>
-            <h4>Why weight matters</h4>
-            <p>Every bit of mass in the structure is mass the motor has to carry, so a lighter airframe means a higher apogee and more margin for the payload. The nose cone is a tricky place to cut weight, though. It sits at the very front of the rocket, so its mass helps keep the center of gravity ahead of the center of pressure, which is what keeps the rocket flying straight. Any weight I take out has to be checked against the rocket's stability.</p>
-            <h4>What the nose cone has to handle</h4>
-            <ul>
-              <li>Aerodynamic pressure and heating at the tip, where the airflow hits first</li>
-              <li>Axial loads during launch and motor burn</li>
-              <li>Shock loads during recovery, when the parachutes deploy</li>
-            </ul>
-            <h4>What I'm learning</h4>
-            <p>Rocket architecture, how loads travel through the structure in flight, and how to design a part around strength, weight and manufacturability all at once.</p>
-          </div>
-        </article>
-
-        <article class="project" id="flying-wing">
-          <div class="project-row">
-            <span class="status progress">In progress</span>
-            <div class="ptext">
-              <h3><button class="project-open" type="button">Autonomous Flying Wing UAV</button></h3>
-              <p class="summary">A flying wing drone that flies itself over an area in search patterns and flags unusual movement, so people only review what it finds.</p>
-            </div>
-            <img class="thumb" src="photos/project-flying-wing.jpg" alt="" loading="lazy" onerror="this.remove()">
-            <span class="arrow" aria-hidden="true">Details →</span>
-          </div>
-          <div class="more">
-            <!-- EDIT: add a photo named project-flying-wing.jpg to the photos folder and describe it in alt="..." -->
-            <img class="proj-img" src="photos/project-flying-wing.jpg" alt="Flying wing drone frame in progress" loading="lazy" onerror="this.remove()">
-            <p>A friend and I started this project to design and build a mid size flying wing drone from scratch, similar in size to the Skywalker X8. Instead of buying a kit, we're making our own frame with a fiberglass skin. We're now expanding the team and registering it as a Registered Student Organization (RSO) at UW.</p>
-            <dl class="specs three">
-              <div><dt>Layout</dt><dd>Flying wing</dd></div>
-              <div><dt>Size</dt><dd>Mid size</dd></div>
-              <div><dt>Skin</dt><dd>Fiberglass</dd></div>
-              <div><dt>Team</dt><dd>Started by 2, growing</dd></div>
-              <div><dt>Flight</dt><dd>Autonomous (planned)</dd></div>
-              <div><dt>Mission</dt><dd>Area surveillance</dd></div>
-            </dl>
-            <h4>The problem</h4>
-            <p>When a drone is flown manually to watch over an area, the operator has to pilot it and stare at the camera feed the entire time, scanning everything it sees. That takes a lot of time and attention, and it's easy to miss something important.</p>
-            <h4>Our goal</h4>
-            <p>We want the drone to fly itself over a field or area in a set search pattern and use AI on its camera feed to flag anything unusual, like unexpected movement. Instead of watching the whole flight, soldiers or anyone else using it would only be directed to review the moments the drone flagged, saving their time and attention for what actually matters.</p>
-            <h4>How it would work</h4>
-            <ol>
-              <li>Choose the area to cover on a map</li>
-              <li>The drone flies a back and forth search pattern on its own</li>
-              <li>Onboard computer vision watches the camera feed for movement or anything out of place</li>
-              <li>Each detection gets flagged with its location and an image</li>
-              <li>The operator reviews only the flagged detections</li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="project" id="flight-endurance">
-          <div class="project-row">
-            <span class="status done">Completed</span>
-            <div class="ptext">
-              <h3><button class="project-open" type="button">Flight Endurance Aircraft</button></h3>
-              <p class="summary">A rubber band powered model aircraft built to stay in the air as long as possible. Placed 4th at State in 2024 and 2025.</p>
-            </div>
-            <img class="thumb" src="photos/project-flight-endurance.jpg" alt="" loading="lazy" onerror="this.remove()">
-            <span class="arrow" aria-hidden="true">Details →</span>
-          </div>
-          <div class="more">
-            <!-- EDIT: add a photo named project-flight-endurance.jpg to the photos folder and describe it in alt="..." -->
-            <img class="proj-img" src="photos/project-flight-endurance.jpg" alt="The flight endurance aircraft" loading="lazy" onerror="this.remove()">
-            <p>For the Technology Student Association (TSA) Flight Endurance event, I designed and built a rubber band powered model aircraft with one goal: stay in the air as long as possible. I competed with it two years in a row and placed 4th at the Washington State TSA conference both times.</p>
-            <dl class="specs three">
-              <div><dt>Event</dt><dd>TSA Flight Endurance</dd></div>
-              <div><dt>Power</dt><dd>Rubber band</dd></div>
-              <div><dt>Goal</dt><dd>Maximum time aloft</dd></div>
-              <div><dt>Result</dt><dd>4th at State, 2024 and 2025</dd></div>
-              <div><dt>Process</dt><dd>CAD and flight testing</dd></div>
-              <div><dt>Submitted</dt><dd>Plane and design portfolio</dd></div>
-            </dl>
-            <h4>How the event works</h4>
-            <p>Every plane is powered only by a wound up rubber band, so everyone starts with about the same small amount of stored energy. The plane that stays in the air the longest wins. Along with the flights, each competitor turns in a documentation portfolio that explains the design and testing behind their plane.</p>
-            <h4>The engineering challenge</h4>
-            <p>Since the energy in the rubber band is fixed, flight time comes down to how little power the plane needs to stay up. That means keeping it as light as possible and getting as much lift as possible for as little drag. In other words, the whole design is about maximizing the lift to drag ratio while keeping weight down.</p>
-            <h4>What I worked on</h4>
-            <ul>
-              <li><strong>Airfoil selection:</strong> choosing a wing shape that makes lift efficiently at the slow speeds these planes fly</li>
-              <li><strong>Wing loading:</strong> balancing wing area against total weight so the plane can fly slowly without stalling</li>
-              <li><strong>Center of gravity:</strong> placing it so the plane flies stable and smooth instead of stalling or diving</li>
-            </ul>
-            <h4>Design process</h4>
-            <p>I designed the plane in CAD, built it, and then flight tested it. Based on how it flew, I adjusted the design and tested again, repeating that loop to keep improving its time in the air.</p>
-            <h4>What I learned</h4>
-            <ul>
-              <li>How a fixed energy budget drives every design decision</li>
-              <li>How small changes in weight and drag make a big difference in performance</li>
-              <li>Why flight testing matters as much as the design on paper</li>
-              <li>How to document design choices and test results clearly</li>
-            </ul>
-          </div>
-        </article>
-
+  <section class="section" id="photography" aria-labelledby="photo-title">
+    <div class="container section-grid">
+      <div class="section-head"><h2 id="photo-title">Photography</h2><p>Alberto D. Barragan Photography, Seattle.</p></div>
+      <div>
+        <div class="gallery">
+          <figure class="wide"><img src="photos/blue-angels.jpg" alt="Four Blue Angels jets in diamond formation seen from below" loading="lazy"><figcaption>Blue Angels, diamond formation</figcaption></figure>
+          <figure class="tall"><img src="photos/space-needle-night.jpg" alt="The Space Needle lit up at night behind dark trees" loading="lazy"><figcaption>Space Needle at night</figcaption></figure>
+          <figure class="tall"><img src="photos/nyc-street.jpg" alt="Avenue of the Americas at dusk with One World Trade Center in the distance" loading="lazy"><figcaption>Sixth Avenue, New York</figcaption></figure>
+          <figure class="wide"><img src="photos/rcaf-harvards.jpg" alt="Two yellow Harvard trainers trailing smoke" loading="lazy"><figcaption>Harvard trainers, air show</figcaption></figure>
+          <figure class="wide"><img src="photos/mountain-boulders.jpg" alt="Boulder field with fall color and low clouds in a mountain valley" loading="lazy"><figcaption>Boulder field, fall</figcaption></figure>
+          <figure class="tall"><img src="photos/wild-turkey.jpg" alt="Close portrait of a wild turkey against a green background" loading="lazy"><figcaption>Wild turkey</figcaption></figure>
+        </div>
+        <p class="photo-note">All photos © Alberto D. Barragan Photography. <a class="text-link" href="https://instagram.com/a_barr67" target="_blank" rel="noopener">More on Instagram</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ======================= RESUME ======================= -->
-  <section id="resume">
-    <div class="wrap">
-      <h2 class="sec-title">Resume</h2>
-      <div class="resume-grid">
-        <!-- EDIT: experience, newest first. Copy one <li> ... </li> block to add more. -->
-        <ol class="timeline">
-          <li>
-            <span class="when">Jun 2026 to present</span>
-            <div>
-              <h3>NASA Space Grant Scholar</h3>
-              <p class="org">Washington NASA Space Grant Consortium, Seattle, WA</p>
-              <ul>
-                <li>Mentored on aerospace research, technical career development, and pathways into NASA and industry</li>
-                <li>Member of a select cohort of UW STEM students with access to NASA affiliated events, researchers and internship opportunities</li>
-                <li>Recognized for academic performance and a career focus aligned with NASA's aeronautics mission</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">Summer 2026</span>
-            <div>
-              <h3>Flight Sciences, Loads and Dynamics Intern</h3>
-              <p class="org">The Boeing Company, Static Loads Team, Everett, WA</p>
-              <ul>
-                <li>Performed loads and structural analysis supporting a commercial airplane program</li>
-                <li>Developed and ran an analysis database supporting engineering decisions</li>
-                <li>Collaborated with aerodynamics and structures experts to improve an analysis process and contribute to an internal engineering tool</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">2026 to 2027</span>
-            <div>
-              <h3>Resident Advisor</h3>
-              <p class="org">UW Housing &amp; Food Services, Terry Hall</p>
-              <ul><li>Support residents on two floors of Terry Hall</li></ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">2026 to 2027</span>
-            <div>
-              <h3>Peer Mentor</h3>
-              <p class="org">University of Washington</p>
-              <ul><li>Mentor incoming students through their first year</li></ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">Ongoing</span>
-            <div>
-              <h3>Owner and Photographer</h3>
-              <p class="org">Alberto D. Barragan Photography</p>
-              <ul><li>Event, graduation, real estate and drone photography for clients</li></ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">Before UW</span>
-            <div>
-              <h3>Engineering Department Intern</h3>
-              <p class="org">Yakima County</p>
-              <ul><li>Analyzed traffic flow using Excel based field data and site measurements, and prepared engineering reports that guided county decisions on stop signs, street lighting and bike lane placement</li></ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">Expected 2029</span>
-            <div>
-              <h3>B.S. Aeronautical &amp; Astronautical Engineering</h3>
-              <p class="org">University of Washington, Honors Program</p>
-              <ul><li>Honors Scholar</li></ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">2025</span>
-            <div>
-              <h3>Associate in Science</h3>
-              <p class="org">Yakima Valley College</p>
-              <ul><li>Honors and Dean's List Scholar</li></ul>
-            </div>
-          </li>
-        </ol>
-
-        <aside class="resume-side">
-          <!-- EDIT: put your resume PDF in the main folder named resume.pdf -->
-          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View full resume (PDF)</a>
-          <!-- EDIT: LinkedIn link -->
-          <a class="btn ghost" href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">LinkedIn</a>
-          <!-- EDIT: your skills. Add tools you really use; recruiters skim these. -->
-          <p class="skills-label">Software</p>
-          <ul class="skills"><li>SolidWorks</li><li>Autodesk Inventor</li><li>MATLAB</li><li>Python</li><li>Excel data analysis</li><li>KiCad</li><li>Arduino</li></ul>
-          <p class="skills-label">Engineering</p>
-          <ul class="skills"><li>Structural analysis</li><li>Aeroelastic analysis</li><li>Loads analysis</li><li>Database development</li><li>Mechanics of materials</li><li>Dynamics</li><li>Thermodynamics</li></ul>
-          <p class="skills-label">Other</p>
-          <ul class="skills"><li>Bilingual: English and Spanish</li><li>Cross functional collaboration</li><li>Leadership (RA, peer mentor)</li><li>Drone operations</li><li>Photography</li></ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= PHOTOGRAPHY ======================= -->
-  <!--
-    EDIT: To add a photo, put it in the "photos" folder and copy one <figure> line below.
-    class="shot wide" makes a photo take up two spaces (use it for landscape photos).
-    Any photo that is missing is hidden automatically, so you can add them over time.
-    Change each alt="..." to a short real description, like "Aerial shot of a construction site in Bellevue".
-  -->
-  <section id="photography">
-    <div class="wrap">
-      <h2 class="sec-title">Photography</h2>
-      <p class="photo-intro">I run Alberto D. Barragan Photography around Seattle, shooting aviation, events, graduations, real estate and the outdoors. I work with a Canon R7 on the ground and a drone in the air.</p>
-      <div class="gallery">
-        <figure class="shot wide"><img src="photos/blue-angels.jpg" alt="Four U.S. Navy Blue Angels jets flying in diamond formation, seen from directly below" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Aviation</figcaption></figure>
-        <figure class="shot"><img src="photos/space-needle-night.jpg" alt="The Space Needle lit up at night, framed by dark trees" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Night</figcaption></figure>
-        <figure class="shot wide"><img src="photos/rcaf-harvards.jpg" alt="Two yellow RCAF Harvard trainers trailing smoke at an air show" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Aviation</figcaption></figure>
-        <figure class="shot"><img src="photos/nyc-street.jpg" alt="Avenue of the Americas in Manhattan at dusk, with One World Trade Center in the distance" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Street</figcaption></figure>
-        <figure class="shot"><img src="photos/wild-turkey.jpg" alt="Close up portrait of a wild turkey against a soft green background" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Wildlife</figcaption></figure>
-        <figure class="shot wide"><img src="photos/mountain-boulders.jpg" alt="Boulder field with fall colors and low clouds drifting through a mountain valley" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Landscape</figcaption></figure>
-        <figure class="shot wide"><img src="photos/trail-valley.jpg" alt="Hiking trail through ferns in a misty mountain valley" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Hiking</figcaption></figure>
-        <figure class="shot"><img src="photos/seahawks-parade.jpg" alt="Seahawks Super Bowl LX championship parade in front of the Space Needle" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Events</figcaption></figure>
-      </div>
-      <p class="photo-links"><a href="https://instagram.com/a_barr67" target="_blank" rel="noopener">See more on Instagram @a_barr67 →</a></p>
-      <p class="photo-rights">All photos © Alberto D. Barragan Photography. Please ask before using them.</p>
-    </div>
-  </section>
-
-  <!-- ======================= CONTACT ======================= -->
-  <section id="contact">
-    <div class="wrap">
-      <h2 class="sec-title">Contact</h2>
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container section-grid">
+      <div class="section-head"><h2 id="contact-title">Contact</h2></div>
       <div class="contact-grid">
-      <!--
-        EDIT: Contact form. Messages are delivered to your email by Formspree, so your
-        address never appears on the site. Connected to Formspree form xyewzlbz.
-      -->
-      <form class="cform" id="contact-form" action="https://formspree.io/f/xyewzlbz" method="POST">
-        <p class="cform-intro">Send me a message and I'll get back to you.</p>
-        <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="cf-topic">What's it about?</label>
-          <select id="cf-topic" name="topic">
-            <option>Engineering or research opportunity</option>
-            <option>Photography booking</option>
-            <option>Just saying hi</option>
-          </select></div>
-        <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" required></textarea></div>
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="send" type="submit" id="cf-send">Send message</button>
-        <p class="cform-status" id="cf-status" role="status"></p>
-      </form>
-      <div class="contact-rows">
-        <!-- EDIT: your LinkedIn URL -->
-        <div class="contact-row"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">linkedin.com/in/abarra07</a><span></span></div>
-        <div class="contact-row"><span class="k">Instagram</span><a class="v" href="https://instagram.com/a_barr67" target="_blank" rel="noopener">@a_barr67</a><span></span></div>
-        <div class="contact-row"><span class="k">GitHub</span><a class="v" href="https://github.com/alberto-dbarr" target="_blank" rel="noopener">github.com/alberto-dbarr</a><span></span></div>
-      </div>
+        <div>
+          <p class="section-intro">Open to research, internships and project collaboration.</p>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">LinkedIn <span>abarra07</span></a></li>
+            <li><a href="https://github.com/alberto-dbarr" target="_blank" rel="noopener">GitHub <span>alberto-dbarr</span></a></li>
+            <li><a href="https://instagram.com/a_barr67" target="_blank" rel="noopener">Instagram <span>a_barr67</span></a></li>
+          </ul>
+        </div>
+        <form class="form" id="contact-form" action="https://formspree.io/f/xyewzlbz" method="POST">
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="cf-topic">Topic</label><select id="cf-topic" name="topic"><option>Engineering or research</option><option>Photography booking</option><option>Other</option></select></div>
+          <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required></textarea></div>
+          <button class="button button-primary" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
       </div>
     </div>
   </section>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Alberto Barragan. All rights reserved.</span>
-    <!-- EDIT: your social links -->
-    <nav class="social" aria-label="Social links">
-      <a href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://instagram.com/a_barr67" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="https://github.com/alberto-dbarr" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
+<dialog class="project-dialog" id="project-dialog" aria-label="Project details">
+  <button class="dialog-close" type="button" id="dialog-close" aria-label="Close">Close</button>
+  <article class="case" data-project="argus" hidden>
+    <h1>Argus: Autonomous Search Drone</h1>
+    <p class="case-lede">A drone that flies a search pattern on its own, uses onboard AI to flag people, vehicles and objects of interest, and pins each one to a GPS location so an operator only reviews what it found.</p>
+    <ul class="tags" aria-label="Skills used"><li>Aircraft sizing</li><li>Structural analysis</li><li>Design for 3D printing</li><li>Parametric CAD</li><li>ArduPilot</li><li>Computer vision</li></ul>
+    <dl class="meta"><div><dt>Status</dt><dd><span class="status status-progress">In progress</span></dd></div><div><dt>Started</dt><dd>December 2026</dd></div><div><dt>Role</dt><dd>Lead designer</dd></div><div><dt>Tools</dt><dd>Python, CadQuery, ArduPilot</dd></div></dl>
+    <figure class="case-hero"><img src="projects/argus-hero.jpg" alt="Rendered Argus quadcopter with orange printed frame, four tri blade props, battery on top and GPS mast" width="1800" height="900"><figcaption>Version 1, full 137 part CAD assembly rendered from the same model the print files come from.</figcaption></figure>
+    <div class="case-body"><h2>The problem</h2><div class="case-text"><p>Search and rescue and area surveys are limited by people, not aircraft. Someone has to watch hours of live video where almost nothing happens, attention drops fast, and small targets like a person or a tarp are easy to miss. Even when something is spotted, its exact location still has to be worked out by hand.</p></div></div>
+    <div class="case-body"><h2>Approach</h2><div class="case-text">
+      <p>I split the project into two versions so each one retires one big risk before the next starts.</p>
+      <ul><li><strong>Version 1</strong> is a small quadcopter whose only job is to fly well. Every structural part is my own design and is 3D printed. It proves the frame, tuning, failsafes and a fully autonomous mission, and produces real flight logs.</li>
+      <li><strong>Version 2</strong> is the mission drone. It adds a Raspberry Pi 5 and camera running YOLOv8n to detect targets, geotag them and send alerts to a ground station map over MAVLink.</li></ul>
+      <p>I started with a 1.2 m flying wing concept, then ran a trade study against a quadcopter and a quadplane VTOL. The quad won for version 1 because it hovers, launches anywhere, is easy to test in a small field and is cheap to repair. The quadplane stays the leading option for version 2, where range matters.</p>
+    </div></div>
+    <div class="case-body"><h2>Key numbers</h2><div class="case-text">
+      <table class="spec-table"><tbody>
+        <tr><th scope="row">Airframe</th><td>230 mm X quad, fully self designed printed frame</td></tr>
+        <tr><th scope="row">CAD</th><td>137 part parametric assembly written in Python (CadQuery), with STEP, STL and 7 dimensioned part drawings</td></tr>
+        <tr><th scope="row">Mass</th><td>≈525 g all up, ≈101 g of that is the printed frame</td></tr>
+        <tr><th scope="row">Thrust to weight</th><td>≈6:1, hover at ≈40% throttle</td></tr>
+        <tr><th scope="row">Hover endurance</th><td>≈9 min on a 4S 1500 mAh pack</td></tr>
+        <tr><th scope="row">Cost</th><td>≈$290 for the aircraft</td></tr>
+      </tbody></table>
+      <p class="case-note">Numbers marked ≈ are predictions from my calculations and CAD. They will be checked against flight logs.</p>
+    </div></div>
+    <div class="case-body"><h2>Drawings and CAD</h2><div class="case-text">
+      <div class="figure-grid">
+        <figure class="span2"><a href="projects/argus-ga-drawing.jpg" target="_blank" rel="noopener"><img src="projects/argus-ga-drawing.jpg" alt="General arrangement drawing with top, front and side views, an isometric view and a parts list" loading="lazy" width="2000" height="1414"></a><figcaption>General arrangement drawing: third angle projection, isometric view and full parts list</figcaption></figure>
+        <figure><a href="projects/argus-exploded.jpg" target="_blank" rel="noopener"><img src="projects/argus-exploded.jpg" alt="Exploded view of the quadcopter showing plates, arms, motors, flight stack and battery" loading="lazy" width="1400" height="875"></a><figcaption>Exploded assembly</figcaption></figure>
+        <figure><a href="projects/argus-arm-drawing.jpg" target="_blank" rel="noopener"><img src="projects/argus-arm-drawing.jpg" alt="Dimensioned drawing of the printed arm with top, front and end views and an isometric view" loading="lazy" width="1800" height="1273"></a><figcaption>P1 arm, fully dimensioned part drawing</figcaption></figure>
+      </div>
+      <p class="case-note">Select a drawing to open it full size.</p>
+    </div></div>
+    <div class="case-body"><h2>Engineering</h2><div class="case-text">
+      <p>Every key number was predicted before the build so the flight logs test the design instead of just showing whether it flies. Propulsion was sized from the thrust requirement, hover throttle from u ≈ √(T<sub>hover</sub>/T<sub>max</sub>), and endurance from the hover power at an assumed 4.5 g/W.</p>
+      <p>Each arm is analyzed as a cantilever under full motor thrust. Printed plastic is weakest between layers, so the arms print with layers running along the load path, use a safety factor of 3 instead of 2, and get a U channel section with a stiffening rib to push the first bending mode out of the 200 to 400 Hz rotor band. Making proper drawings of every part also caught a real error, a nut pocket blocked by a web, before anything was printed.</p>
+    </div></div>
+    <div class="case-body"><h2>What I learned</h2><div class="case-text"><ul>
+      <li>How to retire risk one step at a time instead of building everything at once</li>
+      <li>Sizing an aircraft from first principles, and how one choice like motor KV ripples through the whole design</li>
+      <li>Designing for 3D printing: ribs for stiffness, load aligned layers, support free features and replaceable parts</li>
+      <li>Writing CAD as code, so one changed dimension regenerates every part, drawing and export</li>
+    </ul></div></div>
+    <div class="case-body"><h2>Next</h2><div class="case-text"><p>Break test a printed arm, then print, build and fly version 1 through hover, failsafe, autotune and autonomous mission tests, each with a written pass criterion.</p></div></div>
+    <nav class="case-nav" aria-label="Project navigation"><a class="text-link" href="#work">Close</a><a class="text-link" href="#sarp">Next: SARP Rocket Structures</a></nav>
+  </article>
+
+  <article class="case" data-project="sarp" hidden>
+    <h1>SARP Rocket Structures</h1>
+    <p class="case-lede">Structural analysis and design for the Society for Advanced Rocket Propulsion, UW's student rocketry team. I work on the Structures subteam on the Integration project team, across our deployable payload rocket and Sockeye, our IREC competition rocket.</p>
+    <ul class="tags" aria-label="Skills used"><li>Bolted joint analysis</li><li>Flight loads</li><li>BENDIT7</li><li>OpenRocket</li><li>MATLAB</li><li>SolidWorks</li><li>Design reviews</li></ul>
+    <dl class="meta"><div><dt>Status</dt><dd><span class="status status-active">Active</span></dd></div><div><dt>Joined</dt><dd>October 2026</dd></div><div><dt>Role</dt><dd>Structures engineer</dd></div><div><dt>Tools</dt><dd>MATLAB, BENDIT7, OpenRocket, SolidWorks</dd></div></dl>
+    <div class="case-body"><h2>The problem</h2><div class="case-text"><p>A student rocket carries huge loads through a few small joints. Parachute opening shock, peak motor thrust and bending at max dynamic pressure all pass through bulkheads, bolts and thin composite tubes, and one failed joint can lose the vehicle. Every failure mode needs a margin traced back to a real load case, with the assumptions written down, before a design review will sign off.</p></div></div>
+    <div class="case-body"><h2>What I did</h2><div class="case-text">
+      <p><strong>Payload bolted joints.</strong> I completed the team's bottom bulkhead calculator in MATLAB and built a matching one for the top bulkhead, covering fastener shear, hole bearing, net section tension and spar tear out. I checked every result against an independent Python calculation, then presented the loads, free body diagram and margins at our Critical Design Review.</p>
+      <p><strong>Flight bending loads.</strong> The team's bending analysis still held a template rocket's data. I rebuilt Sockeye's body profile in BENDIT7 from the OpenRocket model, using masses at max dynamic pressure (t = 6.19 s, Mach 1.96) so the analysis matched the flight condition.</p>
+      <p><strong>Airbrake bulkhead.</strong> I'm now designing the MK4 aft airbrake bulkhead in SolidWorks, machined from 6061-T6, which the four airbrake spars bolt into.</p>
+    </div></div>
+    <div class="case-body"><h2>Key results</h2><div class="case-text">
+      <table class="spec-table"><tbody>
+        <tr><th scope="row">Lowest bolted joint FoS</th><td>11.1, fastener shear under 960 lbf parachute shock</td></tr>
+        <tr><th scope="row">FoS range</th><td>11.1 to 68.5 across the failure modes I own</td></tr>
+        <tr><th scope="row">BENDIT mass match</th><td>Within 0.14% of OpenRocket</td></tr>
+        <tr><th scope="row">Peak bending moment</th><td>≈5,960 in·lb at the airbrake to fin can joint</td></tr>
+        <tr><th scope="row">Bulkhead blank</th><td>≈1.38 lb, 6.0 in OD × 0.5 in, 6061-T6</td></tr>
+      </tbody></table>
+      <p class="case-note">All values are calculated, not tested. Carbon fiber allowables are team estimates until coupon tests are done.</p>
+    </div></div>
+    <div class="case-body"><h2>Engineering</h2><div class="case-text">
+      <p>Fastener shear works out to τ = F / (n · A<sub>b</sub>) = 960 lbf / (4 × 0.0318 in²) ≈ 7,540 psi against an 84 ksi allowable. The tightest margin is hole bearing in the carbon fiber, at a FoS of 2.05. I flagged that if a separate 1,513 lbf load case passes through the bolts instead of the tube, that margin drops to 1.30, and I'm working that open item with the FEA owner.</p>
+      <p>For the MK4 bulkhead, cutting the airbrake joint from 16 bolts to 12 raises coupler bearing stress by about 33%, so the spar pockets and bolt pattern are being sized with that in mind.</p>
+    </div></div>
+    <div class="case-body"><h2>What I learned</h2><div class="case-text"><ul>
+      <li>How one load turns into several failure modes, and why the weak link is usually the composite, not the steel bolt</li>
+      <li>How choosing the governing load case and load path can decide whether a joint passes</li>
+      <li>Never trusting an inherited tool until an independent calculation proves it</li>
+      <li>Turning analysis into slides, diagrams and risk lists a review board can read quickly</li>
+    </ul></div></div>
+    <nav class="case-nav" aria-label="Project navigation"><a class="text-link" href="#argus">Previous: Argus</a><a class="text-link" href="#nfc-card">Next: NFC Business Card</a></nav>
+  </article>
+
+  <article class="case" data-project="nfc-card" hidden>
+    <h1>NFC Powered LED Business Card</h1>
+    <p class="case-lede">A business card with no battery. Tap it on a phone and it harvests energy from the phone's NFC field to run a microcontroller, animate 21 LEDs and open this website.</p>
+    <ul class="tags" aria-label="Skills used"><li>PCB design</li><li>RF and antennas</li><li>Energy harvesting</li><li>KiCad</li><li>Embedded firmware</li></ul>
+    <dl class="meta"><div><dt>Status</dt><dd><span class="status status-progress">In progress</span></dd></div><div><dt>Started</dt><dd>December 2026</dd></div><div><dt>Role</dt><dd>Builder</dd></div><div><dt>Tools</dt><dd>KiCad, megaTinyCore</dd></div></dl>
+    <div class="case-body"><h2>The problem</h2><div class="case-text"><p>Paper cards get lost and say nothing about what someone can build. I wanted a card that starts a real conversation about engineering. The challenge is that every bit of power has to come from a phone's NFC field, which is made to read a tag, not run a circuit. That makes it a small RF and power problem: tune an antenna, harvest a few milliwatts and keep a microcontroller from browning out, all on a 0.8 mm board.</p></div></div>
+    <div class="case-body"><h2>Approach</h2><div class="case-text">
+      <p>I'm building on a proven open source hardware design so my first board has a real chance of working. My job is to understand every part of it well enough to check it by hand, customize it without detuning the antenna, apply known part fixes, get it assembled and test it against clear pass criteria.</p>
+    </div></div>
+    <div class="case-body"><h2>Specifications</h2><div class="case-text"><table class="spec-table"><tbody>
+      <tr><th scope="row">Microcontroller</th><td>ATtiny816 at 1 MHz</td></tr>
+      <tr><th scope="row">NFC chip</th><td>NXP NTAG I2C Plus with energy harvesting</td></tr>
+      <tr><th scope="row">Antenna</th><td>4 turn PCB coil, ≈2.75 µH, resonant at ≈13.57 MHz</td></tr>
+      <tr><th scope="row">LEDs</th><td>20 Charlieplexed plus 1 indicator</td></tr>
+      <tr><th scope="row">Power</th><td>No battery, ≈4 mW load (estimate)</td></tr>
+      <tr><th scope="row">Board</th><td>0.8 mm FR4, ENIG, assembled by JLCPCB</td></tr>
+    </tbody></table></div></div>
+    <div class="case-body"><h2>How it works</h2><div class="case-text">
+      <p>The copper spiral around the card and the ≈50 pF inside the chip form an LC circuit. With L ≈ 2.75 µH, f = 1/(2π√(LC)) ≈ 13.57 MHz, right on the NFC frequency. I also checked the coil by hand with a Wheeler estimate (≈2.3 µH), which lands within 15% once you account for the card being a rectangle, not a square.</p>
+      <p>The card never actually transmits. The chip changes how much energy it absorbs, and the phone reads those dips as data.</p>
+      <p>The chip's output is rated for only 220 nF, but the LEDs need a 10 µF reservoir. The capacitor charges through a 2.2 kΩ resistor first, τ = RC = 22 ms, so it is over 99% charged by the time the microcontroller switches on a MOSFET to bypass the resistor at 120 ms.</p>
+    </div></div>
+    <div class="case-body"><h2>What I learned</h2><div class="case-text"><ul>
+      <li>An antenna's geometry is part of the circuit design</li>
+      <li>One magnetic field can carry both power and data</li>
+      <li>A datasheet limit can explain an entire power stage</li>
+      <li>RF changes layout rules: no ground plane near the antenna and no closed trace loops</li>
+    </ul></div></div>
+    <div class="case-body"><h2>Next</h2><div class="case-text"><p>Customize the silkscreen, order 5 assembled boards, program them over UPDI, then run a 10 step test plan covering tap reliability on Android and iPhone, supply droop, startup timing and read range.</p></div></div>
+    <nav class="case-nav" aria-label="Project navigation"><a class="text-link" href="#sarp">Previous: SARP Rocket Structures</a><a class="text-link" href="#desk-jarvis">Next: Desk Jarvis</a></nav>
+  </article>
+
+  <article class="case" data-project="desk-jarvis" hidden>
+    <h1>Desk Jarvis</h1>
+    <p class="case-lede">A voice controlled desk assistant. Say "Hey Claude" and it carries out actions on my laptop, while a 7 inch touchscreen shows my calendar, the next rocket launch and live aircraft flying overhead.</p>
+    <ul class="tags" aria-label="Skills used"><li>Systems engineering</li><li>Requirements</li><li>Trade studies</li><li>Raspberry Pi</li><li>LLM tool use</li><li>ADS-B data</li></ul>
+    <dl class="meta"><div><dt>Status</dt><dd><span class="status status-design">Design phase</span></dd></div><div><dt>Started</dt><dd>December 2026</dd></div><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Tools</dt><dd>Raspberry Pi, Python, Claude API</dd></div></dl>
+    <div class="case-body"><h2>The problem</h2><div class="case-text"><p>Most of my day is spent switching between the same apps, notes and calendars. Off the shelf assistants handle timers and weather, but they can't act on my own computer or show the aerospace data I actually care about. The hard part is safety: a voice assistant that controls a computer must never turn a misheard sentence into a harmful command.</p></div></div>
+    <div class="case-body"><h2>Approach</h2><div class="case-text">
+      <p>I treated it as a small systems engineering project: 7 written requirements, trade studies on every major part, power, latency and cost budgets before buying anything, and a staged build where each stage retires one risk.</p>
+      <p>The key design decision is a two layer safety boundary. The AI only picks one action from a fixed list I write, and a helper on my laptop checks every authenticated request against that list again before running it. Safety doesn't depend on the AI behaving well.</p>
+    </div></div>
+    <div class="case-body"><h2>Key numbers</h2><div class="case-text">
+      <table class="spec-table"><tbody>
+        <tr><th scope="row">Hardware cost</th><td>≈$24, down from ≈$216 by reusing a Raspberry Pi 3 B+ I already own</td></tr>
+        <tr><th scope="row">Response time</th><td>≈3.9 s budget against a 4 s requirement</td></tr>
+        <tr><th scope="row">Running cost</th><td>≈$0.61 per month at 30 commands a day</td></tr>
+        <tr><th scope="row">Power</th><td>≈1.6 A peak on a 2.5 A supply</td></tr>
+        <tr><th scope="row">Aircraft radar</th><td>Live ADS-B data within 25 km, refreshed every 15 s or faster</td></tr>
+      </tbody></table>
+      <p class="case-note">All values are estimates from calculations and listed prices, to be checked with bench tests.</p>
+    </div></div>
+    <div class="case-body"><h2>What I learned</h2><div class="case-text"><ul>
+      <li>Requirements driven trade studies beat picking the most powerful option, and cut the budget by about 90%</li>
+      <li>Budgets show where a design is tight (response time) and where it has room (power and cost)</li>
+      <li>How to design a safety boundary that holds even when one component misbehaves</li>
+    </ul></div></div>
+    <nav class="case-nav" aria-label="Project navigation"><a class="text-link" href="#nfc-card">Previous: NFC Business Card</a><a class="text-link" href="#flight-endurance">Next: Flight Endurance Aircraft</a></nav>
+  </article>
+
+  <article class="case" data-project="flight-endurance" hidden>
+    <h1>Flight Endurance Aircraft</h1>
+    <p class="case-lede">A rubber band powered model aircraft designed for maximum time aloft in the TSA Flight Endurance event.</p>
+    <ul class="tags" aria-label="Skills used"><li>Aerodynamics</li><li>Airfoil selection</li><li>Wing loading</li><li>Flight testing</li></ul>
+    <dl class="meta"><div><dt>Status</dt><dd><span class="status status-done">Completed</span></dd></div><div><dt>Years</dt><dd>2024, 2025</dd></div><div><dt>Result</dt><dd>4th at State, twice</dd></div><div><dt>Process</dt><dd>CAD and flight test</dd></div></dl>
+    <div class="case-body"><h2>The challenge</h2><div class="case-text"><p>Every plane flies on the same small amount of energy stored in a rubber band, so flight time comes down to how little power the plane needs to stay up. The design is about maximizing lift to drag while keeping weight down.</p></div></div>
+    <div class="case-body"><h2>What I worked on</h2><div class="case-text"><ul><li>Airfoil selection for efficient lift at low speed</li><li>Wing loading, balancing wing area against weight</li><li>Center of gravity placement for stable flight</li><li>Iterating between CAD and flight tests to improve L/D</li></ul></div></div>
+    <nav class="case-nav" aria-label="Project navigation"><a class="text-link" href="#desk-jarvis">Previous: Desk Jarvis</a><a class="text-link" href="#work">Close</a></nav>
+  </article>
+</dialog>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span id="year">2026</span> Alberto Barragan · Last updated December 2026</span>
+    <nav aria-label="Social"><a href="https://www.linkedin.com/in/abarra07/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/alberto-dbarr" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/a_barr67" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
 </footer>
 
-<!-- Project popup (filled in automatically from the project you click) -->
-<dialog id="project-dialog" aria-labelledby="dlg-title">
-  <div class="dlg-head"><h3 id="dlg-title"></h3><div class="dlg-actions"><button class="dlg-close" type="button" id="dlg-close">Close ✕</button></div></div>
-  <div class="dlg-body" id="dlg-body"></div>
-</dialog>
-
 <script>
-/* ---------- Year + copy button ---------- */
-document.getElementById('year').textContent = new Date().getFullYear();
-document.querySelectorAll('.copy').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var text = btn.getAttribute('data-copy');
-    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
-    var fallback = function () {
-      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Ctrl+C';
-    };
-    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
-  });
-});
-
-/* ---------- Contact form (sends through Formspree) ---------- */
 (function () {
-  var f = document.getElementById('contact-form'); if (!f) return;
-  var status = document.getElementById('cf-status'), btn = document.getElementById('cf-send');
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    status.className = 'cform-status';
-    if (f.action.indexOf('YOUR_FORM_ID') !== -1) {
-      status.textContent = 'The form isn\'t connected yet. Please reach out on LinkedIn for now.';
-      status.className = 'cform-status err'; return;
+  var dialog = document.getElementById('project-dialog');
+  var cases = dialog.querySelectorAll('.case');
+  function route() {
+    var id = location.hash.slice(1);
+    var target = dialog.querySelector('[data-project="' + id + '"]');
+    if (target) {
+      cases.forEach(function (c) { c.hidden = c !== target; });
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+      return;
     }
-    btn.disabled = true; btn.textContent = 'Sending...';
-    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
-      .then(function (r) {
-        if (r.ok) { f.reset(); status.textContent = 'Thanks! Your message was sent. I\'ll get back to you soon.'; }
-        else { throw new Error(); }
-      })
-      .catch(function () {
-        status.textContent = 'Your message didn\'t go through. Check your connection and try again, or reach me on LinkedIn.';
-        status.className = 'cform-status err';
-      })
-      .finally(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+    if (dialog.open) dialog.close();
+  }
+  dialog.addEventListener('close', function () {
+    if (dialog.querySelector('[data-project="' + location.hash.slice(1) + '"]')) history.replaceState(null, '', '#work');
   });
-})();
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  document.getElementById('dialog-close').addEventListener('click', function () { dialog.close(); });
+  window.addEventListener('hashchange', route);
+  route();
 
-/* ---------- Project popups (each project also has its own link, like #flying-wing) ---------- */
-var dlg = document.getElementById('project-dialog');
-var openId = null;
-function openProject(p) {
-  openId = p.id;
-  document.getElementById('dlg-title').textContent = p.querySelector('.project-open').textContent;
-  var body = document.getElementById('dlg-body');
-  body.innerHTML = '';
-  body.appendChild(p.querySelector('.status').cloneNode(true));
-  body.insertAdjacentHTML('beforeend', p.querySelector('.more').innerHTML);
-  if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
-  try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
-}
-document.querySelectorAll('.project').forEach(function (p) {
-  p.querySelector('.project-open').addEventListener('click', function () { openProject(p); });
-});
-document.getElementById('dlg-close').addEventListener('click', function () { dlg.close(); });
-dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('close', function () {
-  if (openId && location.hash === '#' + openId) { try { history.replaceState(null, '', '#projects'); } catch (e) {} }
-  openId = null;
-});
-function openFromHash() {
-  var id = location.hash.slice(1);
-  var p = id && document.getElementById(id);
-  if (p && p.classList.contains('project')) openProject(p);
-}
-window.addEventListener('hashchange', openFromHash);
-openFromHash();
+  var welcome = document.getElementById('card-welcome');
+  var fromCard = new URLSearchParams(location.search).get('from') === 'card' || location.hash === '#card';
+  if (fromCard) welcome.hidden = false;
+  document.getElementById('card-welcome-close').addEventListener('click', function () { welcome.hidden = true; });
 
-/* ---------- Highlight the nav link for the section on screen ---------- */
-(function () {
-  var links = {};
-  document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === en.target.id); });
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(function (sec) { io.observe(sec); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Sending...';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(); form.reset(); status.textContent = 'Thanks, your message was sent.'; })
+      .catch(function () { status.textContent = 'Message could not be sent. Please try again or reach out on LinkedIn.'; });
+  });
 })();
 </script>
 </body>
